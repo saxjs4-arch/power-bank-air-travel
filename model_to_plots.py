@@ -137,7 +137,14 @@ def panel_data():
         r=carbon[plan,life,10.]
         kwh_factor=1-(1-.052/.5777)*pc/100
         return (float(r['devices_kt'])+float(r['standby_kt'])*kwh_factor)*100/(float(r['private_units'])*2.33/1e6)
-    save('S2d',[[pc]+[offset(plan,life,pc)for plan,life in PLANS] for pc in range(101)])
+    curves = [[pc] + [offset(plan, life, pc) for plan, life in PLANS] for pc in range(101)]
+    save('S2d', curves)
+    # Keep the long-form source file in sync with the plotted series.
+    with (ROOT/'Data'/'S9_curves.csv').open('w', encoding='utf-8', newline='') as f:
+        writer = csv.writer(f)
+        writer.writerow(['plan', 'life_years', 'standby_PV_pct', 'required_displacement_pct'])
+        for column, (plan, life) in enumerate(PLANS, 1):
+            writer.writerows([plan, life, float(row[0]), row[column]] for row in curves)
 
 def publication_tables():
     target=ROOT/'Publication_tables'

@@ -58,6 +58,12 @@ The publication workflow runs [model_to_plots.py](model_to_plots.py) after the n
 
 The file prefixes F1, F2 and F3 name data series. Use the mapping above for the final figure numbering. The directory Tables contains the two main and eleven supplementary tables. Figures contains six plots in PDF, SVG, PNG and TIFF formats. Arial was used for the submitted figures. The scripts fall back to DejaVu Sans when Arial is unavailable, which can change text layout.
 
+## Reconcile the manuscript and the output files
+
+- **Monthly sales.** The largest absolute discrepancy in the six comparisons in `results/cumulative_check.csv` is 0.193% for January–October 2025, reported as 0.19% in Methods. The 0.20% in `verify.py` is the upper limit for the check.
+- **Cabinet costs.** In `Data/F3_annual.csv`, select year 1 of the constant network. Purchasing 130,209 cabinets costs 468,752,400 yuan. Installation costs 65,104,500 yuan. Together they cost 533,856,900 yuan, rounded to 534 million in the manuscript. Table S6 lists cabinet purchases and installation separately over ten years.
+- **Supplementary Fig. S2d.** The default run writes the same 303 values to `Figure_data/Fig_S2d.csv` (one column per scenario) and `Data/S9_curves.csv` (one row per scenario and solar share). The latter corresponds to `Analysis/Data/S9_curves.csv` in the source data archive.
+
 ## Read the estimates
 
 - The baseline population is a high-demand scenario. Multiplying 221 million unique travellers by a 44% international survey share gives 97.24 million people. This assumes each carrier owns an eligible older device, needs a personal unit, has no qualifying spare and flies within a year of enforcement. The actual affected population is unknown. Table S3 varies this fraction.
