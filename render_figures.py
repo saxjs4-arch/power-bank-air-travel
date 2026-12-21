@@ -164,7 +164,7 @@ def panel_ab(a, b):
     B = dict(zip((5,10,15,20,25,22,24), b_cols))
     assert len(x) == 31 and len(g) == 34 and A[10][0][15] == 22
     head(a, 'a', t('New charging ports needed at peak times', '高峰时每百座需要增设多少个充电接口？'), y=42)
-    head(b, 'b', t('When do savings cover the cost of ports?', '多少人推迟换购能省出改造费用？'), y=42)
+    head(b, 'b', t('When do savings cover the cost of ports?', '机场充电服务需要覆盖多少人？'), y=42)
     existing = {5: '#D06014', 10: NAVY, 20: '#368AC2'}
     newstyles = {5: ('#589BCD', (0, (2, 1.5)), 1.35), 10: ('#2276B2', (0, (5, 1.7)), 1.43), 15: (NAVY, '-', 1.75), 20: (BROWN, (0, (4, 1.4, 1, 1.4)), 1.45), 25: ('#D56214', '-', 1.75), 22: ('#724129', (0, (1.1, 1.6)), 1.26), 24: ('#E89323', (0, (4, 1.35)), 1.17)}
     handles = [Line2D([0], [0], lw=1.8, color=c) for c in existing.values()]
@@ -187,7 +187,7 @@ def panel_ab(a, b):
         tag(a, 15, lo[15], str(int(lo[15])), 11.9, {5: -2.4, 10: -2.4, 20: -3.2}[e], ink, 7.5)
         tag(a, 15, hi[15], str(int(hi[15])), -10.7, {5: 1.25, 10: -3.2, 20: 2.35}[e], ink, 7.5)
     emph(a, [15])
-    axes(b, (2, 36.65), (0, 22), [3, 6, 12, 18, 24, 30, 36], [0, 5, 10, 15, 20], t('Delay in buying a replacement (months)', '推迟换购的时间（月）'), t('Affected travellers needed (%)', '需推迟换购的受影响旅客占比（%）'), False)
+    axes(b, (2, 36.65), (0, 22), [3, 6, 12, 18, 24, 30, 36], [0, 5, 10, 15, 20], t('Time without needing a personal power bank (months)', '可暂不自备充电宝的时间（月）'), t('Required coverage (%)', '需覆盖的受影响旅客比例（%）'), False)
     b.hlines([5, 10, 15, 20], 2, [36.65, 16.1, 16.1, 16.1], color=GRID, lw=0.52, zorder=0)
     nums = [25, 20, 15, 10, 5]
     ix = np.where(g == 12)[0].item()
@@ -197,11 +197,11 @@ def panel_ab(a, b):
         mark(b, 12, B[n][ix], newstyles[n][0], 15)
     emph(b, [12])
     txt(b, 0, 1, t('Household savings match ten-year airport costs', '全国家庭节省的费用等于机场十年改造和运营成本'), SLATE, 7.35, transform=shift(b, -10, 26.7))
-    txt(b, 0, 1, t('12-month benchmarks', '推迟一年时的参照值'), SLATE, 7.12, transform=shift(b, -10, 11.5))
+    txt(b, 0, 1, t('12-month benchmarks', '可替代一年时的参照值'), SLATE, 7.12, transform=shift(b, -10, 11.5))
     for j, n in enumerate((22, 24)):
         txt(b, 0, 1, t(f'{n} ports  {B[n][ix]:.2f}%', f'增设{n}个  {B[n][ix]:.2f}%'), NAVY, 7.16, True, transform=shift(b, 77 + 65 * j, 11.5))
     txt(b, 18.2, 20.7, t('New per 100 seats', '每百座新增'), SLATE, 7.0, True)
-    txt(b, 36.4, 20.7, t('At 12 mo', '推迟一年'), SLATE, 7.0, True, 'right')
+    txt(b, 36.4, 20.7, t('At 12 mo', '一年'), SLATE, 7.0, True, 'right')
     b.hlines(19.42, 18.2, 36.4, color=AX, lw=0.56, zorder=0)
     for k, n in enumerate(nums):
         v = 17.86 - 2.23 * k
@@ -214,13 +214,10 @@ def fig4():
     hh = 145 * MM + extra
     fig, arr = grid(hh / MM, top=59 + extra, gutter=74, bottom=33, left=44, right=14, gap=58)
     a, b, c, d = arr
-    fig.text(0.5, 1 - 12 / hh, t('Panels b–d assume checks start in April 2027 and 97.24 million travellers are affected', '图b至d采用高需求情景，假设2027年4月开始查验，全国有9,724万名受影响旅客'), ha='center', va='center', fontsize=8.05, color=NAVY, weight='bold')
+    fig.text(0.5, 1 - 12 / hh, t('Panels b–d assume 97.24 million affected travellers. Checks start in April 2027 in b and c.', '图b至d均假设有9,724万名受影响旅客，图b、c假设2027年4月开始查验'), ha='center', va='center', fontsize=8.05, color=NAVY, weight='bold')
     head(c, 'c', t('Airport costs vs extra household spending', '机场投入占家庭额外支出的比例'))
-    head(d, 'd', t('When would sharing cut emissions?', '共享充电宝何时能实现净减排？'))
     panel_ab(a, b)
     key(c, [t('Equipment and installation', '设备和安装'), t('Operations', '运营'), t('Ports', '固定接口')], [NAVY, PALE, ORANGE], handle=1.2, spacing=1.15)
-    netkey(d)
-    v, fix, fix5, small = num('4d')
     equip, ops, ports, combined = num('4c', [1, 2, 3, 4])
     assert np.allclose(equip + ops + ports, combined)
     pos = np.array([3, 2, 1, 0])
@@ -230,17 +227,7 @@ def fig4():
     for m, lab, cost in zip(pos, [t('Free charging ports only', '仅增设免费充电接口'), t('Ports and sharing, steady demand', '增设接口和共享服务，需求稳定'), t('Ports and sharing, lower use, same fleet', '增设接口和共享服务，需求下降，维持投放量'), t('Ports and sharing, lower use, smaller fleet', '增设接口和共享服务，需求下降，缩减投放量')], combined):
         txt(c, 0, m + 0.37, lab, INK, 7.25)
         txt(c, 50, m + 0.37, f'{cost:.2f}%', NAVY, 7.9, True, 'right')
-    axes(d, (-0.25, 20.22), (0, 144), range(0, 21, 5), range(0, 141, 20), t('Standby power per cabinet (W)', '单台柜机待机功率（W）'), t('Extra purchases to avoid (%)', '需避免的净增购量占比（%）'))
-    d.axhspan(100, 144, color=SOFT, zorder=0.3, lw=0)
-    d.axhline(100, color=BROWN, ls=(0, (3, 2)), lw=0.7)
-    txt(d, 0.55, 128, t('Break-even impossible', '无法抵消全部排放'), BROWN, 7.3, True)
-    for y0, style in zip([fix, fix5, small], NET):
-        line(d, v, y0, style)
-    n = np.flatnonzero(v == 10)[0]
-    d.vlines(10, 0, fix[n], color=AX, lw=0.7, ls=DOT, zorder=1)
-    mark(d, 10, fix[n])
-    tag(d, 10, fix[n], f'{fix[n]:.0f}%', -10, 7, NAVY)
-    emph(d, [10])
+    limits(d)
     return fig
 
 def fig2():
@@ -418,7 +405,124 @@ def figS2():
     emph(d,[0,50,100])
     return fig
 
-BUILD={'1':fig1,'2':fig2,'3':fig3,'4':fig4,'S1':figS1,'S2':figS2}
+def limits(d):
+    x,*bounds=num('4d')
+    head(d,'d',t('How large a fleet could offset its emissions?', '若要抵消排放，最多能投放多少台？'))
+    styles=[(NAVY,'-',1.95),(MID,DASH,1.45),(BLUE,'-',1.65),(BROWN,DOT,1.45)]
+    key(d,[t('100% avoided','避免100%'),'75%','50%','25%'],lines=styles)
+    axes(d,(-.15,27.5),(0,6.5),range(0,28,3),range(0,7,1),months(),t('Maximum fleet (million)','固定投放上限（万台）'),False)
+    if LANG=='ZH':d.set_yticklabels([str(100*i) for i in range(7)])
+    d.hlines(5,0,27,color=ORANGE,ls=DASH,lw=1.1)
+    txt(d,26.9,5.52,t('5 million devices','投放500万台'),RUST,7.25,False,'right')
+    for j,(y,style) in enumerate(zip(bounds,styles)):
+        line(d,x,y,style)
+        if j in (0,2):
+            for i in (12,24):
+                mark(d,i,y[i],style[0],17)
+                if j==0 or i==12:
+                    tag(d,i,y[i],t(f'{y[i]:.2f}',f'{y[i]*100:.0f}'),3,7,NAVY if j==0 else MID,7.2,'left')
+    emph(d,[12])
+
+def figS3():
+    fig,(a,b,c,d)=grid(144,top=48,gutter=78,left=45,gap=58)
+    x,y,ya=num('S3a')
+    u,z,zb=num('S3b')
+    assert np.allclose(x,u)
+    lo=x[np.argmin(abs(y-ya))]
+    hi=x[np.argmin(abs(z-zb))]
+    head(a,'a',t('When does extra spending reach 10 billion?', '全国家庭何时多花100亿元？'))
+    head(b,'b',t('Could sharing offset its emissions?', '共享服务能抵消自身排放吗？'))
+    note(a,t('Extra spending under immediate enforcement','立即查验时全国家庭的额外支出'))
+    note(b,t('Five million shared devices for ten years','维持500万台共享充电宝十年'))
+    for ax,yy,bar,cut,top,unit in [(a,y,ya[0],lo,18,'billion yuan'),(b,z,zb[0],hi,165,'kt')]:
+        xx=t('Affected share of all travellers (%)','受影响人数占全部乘机人数的比例（%）')
+        yl=t('Extra spending (billion yuan)','全国家庭额外支出（亿元）') if ax is a else t('Extra emissions (kt CO₂e)','家庭净增购排放（万吨CO₂e）')
+        axes(ax,(0,50),(0,top),[0,10,20,30,40,44,50],range(0,17,4) if ax is a else range(0,161,40),xx,yl,False)
+        if LANG=='ZH':ax.set_yticklabels([str(i) for i in (range(0,161,40) if ax is a else range(0,17,4))])
+        ax.axvspan(lo,hi,color=SOFT,lw=0,zorder=0)
+        ax.hlines(bar,0,50,color=ORANGE,ls=DASH,lw=1.1)
+        ax.vlines(cut,0,bar,color=BROWN,lw=.9,ls=DOT)
+        v44=yy[np.flatnonzero(x==44)[0]]
+        ax.vlines(44,0,v44,color=MID,lw=.85,ls=DASH)
+        line(ax,x,yy,(NAVY,'-',1.75));mark(ax,cut,bar,ORANGE,23);mark(ax,44,v44,NAVY,21)
+        txt(ax,1,bar+top*.075,t('10 billion yuan','100亿元') if ax is a else t('113.4 kt','11.34万吨'),RUST,7.45)
+        txt(ax,cut-1.35 if ax is a else (lo+hi)/2,bar+top*.07,f'{cut:.2f}%',RUST,7.5,True,'right' if ax is a else 'center')
+        emph(ax,[44])
+    head(c,'c',t('The same loans with different fleet sizes','借用次数相同时，投放方式有何影响？'),y=37)
+    styles=[(ORANGE,'-',1.65),(MID,DASH,1.55),(BROWN,DOT,1.45),(NAVY,'-',1.85)]
+    key(c,[t('Fixed 5 million','固定500万台'),t('Year 1 size','首年规模'),t('Annual, ≥1 million','至少100万台'),t('Annual','按年调整')],lines=styles,fs=6.85,spacing=.92,handle=1.15,left=-15,dy=15)
+    x,*series=num('S3c')
+    axes(c,(-.2,27.45),(0,230),range(0,28,3),range(0,201,50),months(),t('Extra purchases to avoid (%)','需避免的净增购量占比（%）'),False)
+    c.axhspan(100,230,facecolor=SOFT,edgecolor='none',zorder=0)
+    c.axhline(100,ls=DASH,color=BROWN,lw=.84)
+    txt(c,.6,197,t('Above 100%','超过100%'),BROWN,7.4,True)
+    for y,style in zip(series,styles):
+        line(c,x,y,style);mark(c,12,y[12],style[0],14)
+    emph(c,[12])
+    head(d,'d',t('Standby power and device life', '柜机待机功耗与共享设备寿命'),y=37)
+    netkey(d)
+    v,fix,fix5,small=num('S3d')
+    axes(d, (-0.25, 20.22), (0, 144), range(0, 21, 5), range(0, 141, 20), t('Standby power per cabinet (W)', '单台柜机待机功率（W）'), t('Extra purchases to avoid (%)', '需避免的净增购量占比（%）'))
+    d.axhspan(100, 144, color=SOFT, zorder=0.3, lw=0)
+    d.axhline(100, color=BROWN, ls=(0, (3, 2)), lw=0.7)
+    txt(d, 0.55, 128, t('Break-even impossible', '无法抵消全部排放'), BROWN, 7.3, True)
+    for y0, style in zip([fix, fix5, small], NET):
+        line(d, v, y0, style)
+    n = np.flatnonzero(v == 10)[0]
+    d.vlines(10, 0, fix[n], color=AX, lw=0.7, ls=DOT, zorder=1)
+    mark(d, 10, fix[n])
+    tag(d, 10, fix[n], f'{fix[n]:.0f}%', -10, 7, NAVY)
+    emph(d, [10])
+    return fig
+
+def figS4():
+    fig,(a,b,c,d)=grid(144,top=45,gutter=76,left=46,gap=59)
+    head(a,'a',t('Cabinet standby power','柜机待机功耗'))
+    styles=[(MID,DASH,1.55),(NAVY,'-',1.95),(ORANGE,CHAIN,1.55)]
+    key(a,['5 W','10 W','15 W'],lines=styles)
+    yl=t('Extra purchases to avoid (%)','需避免的净增购量占比（%）')
+    axes(a,(0,27.5),(0,300),range(0,28,3),range(0,301,50),months(),yl,False)
+    a.axhline(100,color=BROWN,ls=DOT,lw=1)
+    g,*series=num('S4a')
+    for y,style in zip(series,styles):
+        line(a,g,y,style);mark(a,12,y[12],style[0],18)
+    emph(a,[12])
+    head(b,'b',t('Longer use of the first replacement','提前换购的第一台新设备用得更久'))
+    note(b,t('Immediate enforcement, 10 W per cabinet','立即查验，每台柜机待机功率10瓦'))
+    x,y=num('S4b')
+    axes(b,(4.83,6.17),(0,142),x,[0,25,50,75,100,125],t('Mean life of first early replacement (years)','提前换购的首台新设备平均寿命（年）'),yl,False)
+    b.set_xticklabels([f'{j:g}' for j in x])
+    b.axhline(100,color=BROWN,ls=DOT,lw=1,zorder=1)
+    for j,v in zip(x,y):
+        b.bar(j,v,width=.15,fc=ORANGE if j==5.5 else NAVY,ec='none',zorder=3)
+        if j in (5,5.5,6):tag(b,j,v,f'{v:.1f}%',0,8,RUST if j==5.5 else NAVY)
+    head(c,'c',t('Why households spend less','全国家庭节省的支出来自哪里？'))
+    key(c,[t('Fewer purchases','少买设备'),t('Timing of purchases','购买时间变化')],[NAVY,'#F9C293'])
+    x,y,p,total=num('S4c')
+    assert np.allclose(total,p+y)
+    axes(c,(0,27.5),(0,10.8),range(0,28,3),range(0,11,2),months(),t('Savings (billion yuan)','全国家庭节省的支出（亿元）'),False)
+    if LANG=='ZH':c.set_yticklabels([str(i) for i in range(0,101,20)])
+    c.fill_between(x,y,total,color='#F9C293',lw=0)
+    c.fill_between(x,0,y,color=NAVY,lw=0)
+    line(c,x,total,(BROWN,'-',.98));mark(c,12,total[12],BROWN,18)
+    tag(c,12,total[12],t(f'{total[12]:.3f} billion',f'{total[12]*10:.2f}亿元'),-2,10,BROWN,7.6,'right')
+    emph(c,[12])
+    head(d,'d',t('How much charging is additional?', '有多少充电用电是新增的？'))
+    key(d,[t('Net decrease','净减排'),t('Net increase','净增排')],lines=[(NAVY,'-',1.8),(ORANGE,'-',1.8)])
+    x,y=num('S4d')
+    axes(d,(0,8.1),(-1700,2400),range(9),[-1500,-750,0,750,1500,2250],t('Additional share of active electricity (%)','充电时用电量中真正新增的比例（%）'),t('Net emissions change (t CO₂e)','十年净排放变化（吨CO₂e）'),False)
+    i=np.argmin(abs(y));p=x[i]
+    d.axhline(0,lw=.85,color=SLATE,ls=DASH)
+    d.vlines(p,-1700,0,color=SLATE,lw=.8,ls=DOT)
+    line(d,x[:i+1],y[:i+1],(NAVY,'-',1.85));line(d,x[i:],y[i:],(ORANGE,'-',1.85))
+    mark(d,p,0,BROWN,22);tag(d,p,0,f'{p:.2f}%',-5,9,BROWN,7.75,'right')
+    for j in (1,5):
+        val=y[np.flatnonzero(x==j)[0]]
+        mark(d,j,val,NAVY if j==1 else ORANGE,18)
+        tag(d,j,val,f'{val:+,.0f}',4,-8,NAVY if j==1 else RUST,7.25,'left')
+    return fig
+
+BUILD={'1':fig1,'2':fig2,'3':fig3,'4':fig4,'S1':figS1,'S2':figS2,'S3':figS3,'S4':figS4}
 def main():
     global OUT
     p=argparse.ArgumentParser(description=__doc__)
