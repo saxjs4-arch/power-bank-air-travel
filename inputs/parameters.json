@@ -1,0 +1,99 @@
+{
+  "unique_passengers": 221000000.0,
+  "carry_fraction": 0.44,
+  "conditional_exposure": 1.0,
+  "passenger_segments": 770146800,
+  "initial_units": 5000000,
+  "slots": 48,
+  "fill": 0.8,
+  "electricity_kg_per_kWh": 0.5777,
+  "price_anchor_yuan": 269,
+  "high_price_anchor_yuan": 350,
+  "price_floor_yuan": 181,
+  "premium_half_life_y": 2,
+  "materials_kg": 2.07,
+  "manufacture_kg": 0.05,
+  "end_of_life_kg": 0.21,
+  "gate_scenarios": [
+    [
+      250,
+      20,
+      500
+    ],
+    [
+      380,
+      10,
+      1000
+    ],
+    [
+      550,
+      5,
+      2000
+    ]
+  ],
+  "service_rates": {
+    "low": {
+      "unit": 54,
+      "months": 48,
+      "shell": 3000,
+      "cabmonths": 60,
+      "setup": 250,
+      "annual_loss": 0.01,
+      "load": 4000,
+      "wage": 79857,
+      "uplift": 0.15,
+      "spare": 0.01,
+      "ship": 10.95,
+      "extra_transfer": 0,
+      "transfer_price": 4,
+      "telecom": 5,
+      "standby": 5,
+      "charge_wh": 20,
+      "IT_setup": 10000000.0,
+      "IT_run": 10000000.0,
+      "gates": 0
+    },
+    "reference": {
+      "unit": 80,
+      "months": 36,
+      "shell": 3600,
+      "cabmonths": 60,
+      "setup": 500,
+      "annual_loss": 0.02,
+      "load": 3000,
+      "wage": 79857,
+      "uplift": 0.25,
+      "spare": 0.02,
+      "ship": 14.6,
+      "extra_transfer": 0.1,
+      "transfer_price": 4,
+      "telecom": 10,
+      "standby": 10,
+      "charge_wh": 25,
+      "IT_setup": 20000000.0,
+      "IT_run": 15000000.0,
+      "gates": 1
+    },
+    "high": {
+      "unit": 120,
+      "months": 24,
+      "shell": 7200,
+      "cabmonths": 48,
+      "setup": 1000,
+      "annual_loss": 0.03,
+      "load": 2000,
+      "wage": 117135,
+      "uplift": 0.3,
+      "spare": 0.04,
+      "ship": 18.25,
+      "extra_transfer": 0.25,
+      "transfer_price": 8,
+      "telecom": 20,
+      "standby": 25,
+      "charge_wh": 45,
+      "IT_setup": 50000000.0,
+      "IT_run": 30000000.0,
+      "gates": 2
+    }
+  }
+}

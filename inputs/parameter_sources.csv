@@ -1,0 +1,48 @@
+group,quantity,reference_value,unit,evidence_ID,basis
+policy,CCC_change,2027-04-01,calendar_date,7 S12,Official certification timeline
+policy,carriage_start,scenario,calendar_date,8 9 S8 S13,Day and month left open in the draft
+passengers,unique_passengers,221000000,people,10,2025 estimate using unique identity documents across the aviation market
+passengers,carry_fraction,0.44,fraction,11,IATA international carriage benchmark. Main conditional scenario for personal demand and separate loan calculation. Not a measured domestic replacement rate. See Table S3 for sensitivity.
+passengers,conditional_exposure,1.00,fraction,,Optional high-case service demand benchmark only. The main national estimates use an explicit variable share.
+passengers,passenger_segments,770146800,one_way_segments,20 S4,2025 passenger traffic
+passengers,regional_devices_examined,100000,devices,2,Lower round figure for more than 100000 devices examined
+passengers,regional_movements,369000,passenger_movements,2,Three days at four airports and not unique flyers
+retention,first_affected_flight,12,months,,Twelve monthly midpoints with equal weights. Alternative gives first month a 16% weight.
+retention,mean_lifetime,5,years,12 13,Fig. 2 uses 3 to 7 years. A 2-year lower stress case is supplied in S_lifetime.csv.
+retention,shape,3,dimensionless,,Weibull scenario with alternatives 2 and 5
+retention,early_supply_window,0.75,years,26,July 2026 to March 2027 with sales shares varied over 0 to 100 percent
+price,price_anchor_yuan,269,yuan,retail20,Illustrative retail starting price on 19 December 2026
+price,high_price_anchor_yuan,350,yuan,14,High-price sensitivity anchored on 19 December 2026
+price,price_floor_yuan,181,yuan,15,2025 market price used as the long-run level
+price,premium_half_life_y,2,years,,Scenario with one- and five-year alternatives
+emissions,materials_kg,2.07,kg_CO2e,16,APW008 product card
+emissions,manufacture_kg,0.05,kg_CO2e,16,APW008 product card
+emissions,end_of_life_kg,0.21,kg_CO2e,16,APW008 product card with no additional recovery credit
+emissions,production_alternative,3.07,kg_CO2e,12,Separate production-only scenario from delivered energy times reported factor
+materials,nominal_energy,37,Wh,12,10 Ah at 3.7 V
+materials,cathode_capacity,165,mAh_per_g,12 13 S1,Engineering assumption for two chemistries
+materials,mass,225,g_per_device,S3,7200 kg divided by 32000 power banks at Changchun (archived and unused in this analysis)
+gates,design_capacity,1800,million_passengers,18,Approximate national terminal design capacity
+gates,seats_per_million,380,seats_per_million,19,Scenario informed by one terminal and varied from 250 to 550
+gates,existing_positions,10,per_100_seats,17,Guidance and illustrative assumption varied from 5 to 20
+gates,reference_demand,30,per_100_seats,,Hypothetical demand during a 90 minute departure wave
+gates,session,40,minutes,17,"Planning case 40 minutes. Additional tests use 19, 31 and 42 minutes. Empirical durations inform the range only."
+gates,new_positions_usable,0.9,fraction,,Assumed effective capacity
+gates,installation,1000,yuan_per_position,S5 S6,Planning assumption with 500 and 2000 alternatives
+gates,maintenance,0.03,annual_fraction_of_capital,,Scenario
+gates,duty,0.30,fraction,,Scenario
+gates,active,20,W,,Scenario
+gates,standby,0.042,W,27,Charging module environmental profile
+gates,active_loss,1.927,W,27,Marginal share of losses varied from 0 to 100 percent
+gates,non_use_module,1.32229,kg_CO2e,27,Excludes upstream works
+gates,electricity_kg_per_kWh,0.5777,kg_CO2e_per_kWh,S7,National electricity footprint
+gates_and_loans,electricity_price,0.8,yuan_per_kWh,,Scenario
+loans,initial_units,5000000,units,,Rounded planning stock based on five-day use
+loans,peak_multiple,1.5,ratio,,Scenario
+loans,fleet_availability,0.70,fraction,,Scenario
+loans,slots,48,slots_per_cabinet,,Scenario
+loans,fill,0.80,max_occupancy_fraction,,Scenario
+loans,site_rent,2200,yuan_per_cabinet_month,29,Site-specific concession floor used for 10 percent of cabinets in the rent sensitivity
+stock,age_bound,44,months,ccc2023,Illustrative age restriction from August 2023 to April 2027. Not an empirical distribution.
+stock,age_alternative,32,months,ccc2023,August 2024 compulsory sales window.
+gates,capacity_reliability_target,0.95,fraction,,"Illustrative independent availability for each new port, ten existing ports up."

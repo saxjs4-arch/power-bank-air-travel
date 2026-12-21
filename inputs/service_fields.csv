@@ -1,0 +1,20 @@
+key,unit,definition,evidence_ID,interpretation
+unit,yuan_per_device,device cost,21 22,Assumption informed by historical equipment costs
+months,months,device service life,23,Scenario informed by accounting lives
+shell,yuan_per_cabinet,empty cabinet cost,21 22,Assumed 48-slot cabinet without devices
+cabmonths,months,cabinet service life,23,Scenario informed by accounting lives
+setup,yuan_per_cabinet,installation and connection,,Assumed for initial and replacement cabinets
+annual_loss,fraction,annual device loss or damage at full utilisation,,Scales with orders per active unit
+load,devices_per_FTE,maintenance workload,24,Assumed units per worker
+wage,yuan_per_FTE_year,wage before overhead,25,Official wage reference
+uplift,fraction,employment overhead on wage,,Scenario
+spare,fraction,annual parts expenditure,,Fraction of in-service device and cabinet acquisition value
+ship,yuan_per_device_year,warehouse and routine logistics,,Scenario
+extra_transfer,fraction,share of orders needing extra transfers,,Scenario
+transfer_price,yuan_per_transfer,incremental rebalancing cost,,Scenario
+telecom,yuan_per_cabinet_month,connectivity,,Scenario
+standby,W,cabinet standby,,Scenario
+charge_wh,Wh_per_order,recharge energy,,Scenario
+IT_setup,yuan,initial platform cost,,Scenario
+IT_run,yuan_per_year,operating and customer service,,Scenario
+gates,index,gate package,,0 low 1 reference 2 high

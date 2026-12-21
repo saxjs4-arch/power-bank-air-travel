@@ -1,0 +1,8 @@
+﻿source,month,units_10000,yoy_percent,url,second_url,notes
+R04,2026-04,323.7,-4.2,https://xueqiu.com/3924200811/391988459,,Month-on-month -1.0%
+R05,2026-05,312.3,-10.6,https://finance.sina.com.cn/stock/t/2026-07-06/doc-inifvzfx8758240.shtml,https://n.sinaimg.cn/spider20260706/183/w660h323/20260706/258f-6a4e2228284220a49605e8b9338ecfbb.jpg,May chart
+R06,2026-06,320.5,-27.5,https://finance.sina.com.cn/roll/2026-07-19/doc-iniihuvr0417759.shtml,https://n.sinaimg.cn/spider20260719/710/w1080h430/20260719/d8f5-dc646265391f5d4692dc82d4594d9506.png,"June chart, H1 volume 1874.8 in units of 10000, -10.6% YoY"
+R07,2026-07,346.8,-37.9,https://xueqiu.com/3924200811/405948926,https://www.eepw.com.cn/zhuanlan/202609/403441.html,"R07b, Jan-Jul 2221.6 in units of 10000, -16.3% YoY. Title and cumulative check used to resolve month."
+R08,2026-08,356.7,-29.9,https://xueqiu.com/3924200811/409553786,,
+R09,2026-09,334.9,-35.1,https://finance.sina.com.cn/tech/roll/2026-10-26/doc-iniwpmtu2463241.shtml,,
+R10,2026-10,299.1,-33.3,https://www.199it.com/archives/1865640.html,https://daily.hstong.com/news/detail/26112408011008520,"Jan-Oct 3212.3 in units of 10000, -22.0% YoY"

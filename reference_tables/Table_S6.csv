@@ -1,0 +1,17 @@
+﻿Cost item,Steady demand,"Fewer loans, same fleet","Fewer loans, smaller fleet"
+Initial power banks,400,400,400
+Scheduled replacements,"1,153","1,181",249
+Loss and damage,78,31,29
+Cabinets and replacements,938,938,567
+Cabinet installation,130,130,79
+Staff,"1,664","1,664",656
+Spare parts,174,174,69
+Logistics,730,730,288
+Redistribution,678,267,267
+Platform and communications,326,326,232
+Standby and charging electricity,125,105,49
+Lending subtotal,"6,395","5,946","2,885"
+Charging ports at gates,259,259,259
+Total,"6,655","6,205","3,144"
+Lending as a share of extra spending (%),42.34,39.36,19.10
+Total as a share of extra spending (%),44.05,41.08,20.81
