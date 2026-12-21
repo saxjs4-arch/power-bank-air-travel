@@ -23,12 +23,12 @@ def main():
         print(f'\nRunning {stage}.py', flush=True)
         subprocess.run([sys.executable, str(ROOT/(stage+'.py'))], cwd=ROOT, check=True)
     if not args.no_figures:
-        for label in ('1','2','3','4','S1','S2','S3','S4'):
+        for label in ('1','2','3','4','S1','S2','S3'):
             for suffix in ('pdf','svg','png','tiff'):
                 file = ROOT/'Figures'/f'Figure_{label}.{suffix}'
                 if not file.is_file() or file.stat().st_size == 0:
                     raise RuntimeError(f'Missing figure output {file.name}')
-        print('Generated eight figures in PDF, SVG, PNG and TIFF formats.')
+        print('Generated seven figures in PDF, SVG, PNG and TIFF formats.')
     print('Replication finished.')
 
 

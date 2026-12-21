@@ -6,7 +6,7 @@ The analysis compares ten hypothetical dates for airport checks and estimates ho
 
 ## Review the figures
 
-The links open the eight English figures as vector PDFs. The model runs without reading these PDFs.
+The links open the seven English figures as vector PDFs. The model runs without reading these PDFs.
 
 | Figure | What to look for |
 | --- | --- |
@@ -16,8 +16,7 @@ The links open the eight English figures as vector PDFs. The model runs without 
 | [4](review/Figure_4.pdf) | Charging capacity, household savings and airport costs |
 | [S1](review/Figure_S1.pdf) | Online sales and power banks voluntarily surrendered at security |
 | [S2](review/Figure_S2.pdf) | On-site solar power and electricity sales |
-| [S3](review/Figure_S3.pdf) | Population thresholds, equal loan volumes and cabinet electricity |
-| [S4](review/Figure_S4.pdf) | Device life, cabinet power, household savings and incremental electricity |
+| [S3](review/Figure_S3.pdf) | Start date, standby power and device lifetimes for power bank sharing, and the sources of household savings |
 
 ## Reproduce the analysis
 
@@ -33,7 +32,7 @@ For the numerical analysis and tables alone, NumPy is sufficient.
 
 The scripts run offline after installation. They regenerate files in this checkout, including any previous outputs. Leave Python assertions enabled. The [reference tables](reference_tables/) are comparison targets. The model never reads them as input. Run `python verify.py` to repeat the checks after a full numerical run.
 
-The publication workflow runs [model_to_plots.py](model_to_plots.py) after the numerical checks. Together with [transition.py](transition.py), it writes 27 CSVs to `Figure_data` and the 13 tables with publication labels to `Publication_tables`. [render_figures.py](render_figures.py) uses these CSVs to draw the eight English figures in `Figures`. The earlier drawing scripts remain available for historical comparisons. To redraw only Figure 4 after a numerical run, use the first command below. The second command optionally renders Chinese figures in `Figures/ZH` and needs a Simplified Chinese font.
+The publication workflow runs [model_to_plots.py](model_to_plots.py) and [transition.py](transition.py) after the numerical checks. Together they write 23 CSVs to `Figure_data` and the 13 tables with publication labels to `Publication_tables`. [render_figures.py](render_figures.py) uses these CSVs to draw the seven English figures in `Figures`. The earlier drawing scripts remain available for historical comparisons. To redraw only Figure 4 after a numerical run, use the first command below. The second command optionally renders Chinese figures in `Figures/ZH` and needs a Simplified Chinese font.
 
     python render_figures.py --fig 4
     python render_figures.py --lang ZH
@@ -41,27 +40,8 @@ The publication workflow runs [model_to_plots.py](model_to_plots.py) after the n
 ## Verify Figure 4
 
 - **Panel a.** `Figure_data/Fig_4a.csv` reports 31 occupancy scenarios. For each of 5, 10 or 20 existing working ports per 100 seats, it gives two installation counts. Divide the peak shortfall by 0.90 and round up for the mean. For the reliability target, use the smallest number of independent ports with at least a 95% probability of closing the gap. With the first 15 of 30 users staying until boarding, peak demand is 29 working ports. The mean counts are 27, 22 and 10. The reliability counts are 30, 24 and 12.
-- **Panel b.** `Figure_data/Fig_4b.csv` reports 34 periods of access to charging without needing a personal power bank from 3 to 36 months. The plotted budgets add 5, 10, 15, 20 or 25 ports per 100 seats. The last two columns retain the 22- and 24-port benchmarks. Each percentage is the ten-year cost divided by the product of 97.24 million travellers and the corresponding saving per person, multiplied by 100. For 12 months of coverage, the five thresholds are 1.14%, 2.27%, 3.41%, 4.54% and 5.68%. The benchmarks are 5.00% and 5.45%. These are conditional thresholds. The calculations do not establish that installing any given number of ports would cause that many travellers to defer buying.
-
-Coverage shifts the first need for personal power from F to F + d. The next purchase occurs at min(R, F + d), where R is the planned replacement date. For 22 ports and 12 months, 5.00% of the group needs coverage. Of all affected travellers, 4.15% then defer a full year, 0.63% less than a year and 0.22% do not change their purchase date.
-
-- **Panel d.** Each date starts a new ten-year comparison of household purchases and a constant fleet. For each assumed fraction of net extra purchases prevented nationwide, integer search gives the largest fleet whose devices and cabinet standby emissions do not exceed the avoided emissions. Cabinet counts round up. Annual loans scale with the fleet. Avoidance is a scenario, not a measured response to fleet size. The standby-power comparison is in Fig. S3d.
-
-## Reproduce the thresholds and sensitivity tests
-
-The default workflow and the numerical run both execute [transition.py](transition.py). The following CSVs in `Data/transition/` contain unrounded estimates. All population shares refer to the 221 million travellers, except service coverage in `ports.csv`, which refers to the affected group. The 44% carriage reference gives a high-demand scenario only.
-
-| File | What to check |
-| --- | --- |
-| timing.csv, exposure.csv | The two immediate-enforcement thresholds are 29.13% (10 billion yuan) and 37.40% (113.4 kt CO₂e if all additional purchases are prevented). The full10 fields follow each enforcement date for ten years. The common fields stop in March 2037. |
-| fixed_sizes.csv, reach.csv | Constant use per device. If effective reach declines in proportion to fleet size, the required reduction among those reached need not fall. |
-| matched_orders.csv | Within each transition, annual loan volumes are identical across policies. They decline with the remaining stock at the start of each year. The fleet can stay fixed, track year-one demand, or shrink each year with or without a minimum size. floor_20 retains at least one million units. The bill excludes fixed ports. |
-| adaptive.csv | Alternative deployment schedules including steady loans. Use matched_orders.csv for the comparison at equal loan volumes. |
-| price_decomposition.csv | At 12 months, 269 yuan and a two-year half-life, multiply volume_at_last_price and interim_price_premium by 97.24 million to obtain 3.020 and 2.165 billion yuan through March 2037. |
-| ports.csv, incremental_electricity.csv | Break-even service coverage, actual deferral and net additional power. The electricity comparison includes charging modules, standby and a variable share of active electricity. |
-| supply_stress.csv, shape_grid.csv | Charging and standby, shared and personal device footprints and lifetimes. Scenario counts are not probabilities. |
-| first_life.csv, paired_check.csv | Only the first device bought early has a different mean life. A separate 400,000-path simulation checks 24 estimates. |
-
+- **Panel b.** `Figure_data/Fig_4b.csv` reports 34 delays from 3 to 36 months. The plotted budgets add 5, 10, 15, 20 or 25 ports per 100 seats. The last two columns retain the 22- and 24-port benchmarks. Each percentage is the ten-year cost divided by the product of 97.24 million travellers and the corresponding saving per person, multiplied by 100. For a 12-month delay, the five thresholds are 1.14%, 2.27%, 3.41%, 4.54% and 5.68%. The benchmarks are 5.00% and 5.45%. These are conditional thresholds. The calculations do not establish that installing any given number of ports would cause that many travellers to defer buying.
+- **Panel d.** `Figure_data/Fig_4d.csv` reports 28 start dates from 0 to 27 months after April 2027. Sharing starts with the checks. Each percentage divides ten-year emissions from shared devices and cabinet standby power by emissions from net additional household purchases over the same ten years in the high-demand scenario. For transitions of 0, 12 and 24 months, a fixed network with a three-year device life needs 85.0%, 123.0% and 195.0%. A network that shrinks with demand needs 34.3%, 37.9% and 43.0%. These are thresholds. They do not predict how many purchases a service would prevent. The comparison by standby power under immediate enforcement is in Fig. S3a.
 
 ## Find a result
 
@@ -77,13 +57,15 @@ The default workflow and the numerical run both execute [transition.py](transiti
 | Table S7 and Note 7 | Lifetimes, price, cohort age and numerical checks | Data/S_lifetime.csv, S_price_flight.csv, S_grids.csv, results/recent_buyers.csv and marginal_savings_by_lifetime.csv |
 | Table S8 | Proposed actions and monitoring criteria, transcribed as text | inputs/policy_actions.csv |
 | Fig. S2 and Tables S9–S10 | Solar electricity, airport examples and standby power | Data/S9_*.csv |
+| Fig. 4d, Fig. S3 and Note 10 | Start date of sharing, standby power, device lifetimes and the split of household savings in `transition.py` | Data/transition/timing.csv, networks.csv, standby.csv, lifetimes.csv and price_decomposition.csv |
 
-The file prefixes F1, F2 and F3 name data series. Use the mapping above for the final figure numbering. The directory Tables contains the two main and eleven supplementary tables. Figures contains eight plots in PDF, SVG, PNG and TIFF formats. Arial was used for the submitted figures. The scripts fall back to DejaVu Sans when Arial is unavailable, which can change text layout.
+The file prefixes F1, F2 and F3 name data series. Use the mapping above for the final figure numbering. The directory Tables contains the two main and eleven supplementary tables. Figures contains seven plots in PDF, SVG, PNG and TIFF formats. Arial was used for the submitted figures. The scripts fall back to DejaVu Sans when Arial is unavailable, which can change text layout.
 
 ## Reconcile the manuscript and the output files
 
 - **Monthly sales.** The largest absolute discrepancy in the six comparisons in `results/cumulative_check.csv` is 0.193% for January–October 2025, reported as 0.19% in Methods. The 0.20% in `verify.py` is the upper limit for the check.
 - **Cabinet costs.** In `Data/F3_annual.csv`, select year 1 of the constant network. Purchasing 130,209 cabinets costs 468,752,400 yuan. Installation costs 65,104,500 yuan. Together they cost 533,856,900 yuan, rounded to 534 million in the manuscript. Table S6 lists cabinet purchases and installation separately over ten years.
+- **Savings from a one-year transition.** In `Data/transition/price_decomposition.csv`, select gap 12, anchor 269 and half 2. Multiply volume_at_last_price and interim_price_premium by 97.24 million to obtain 3.020 and 2.165 billion yuan through March 2037. They sum to the 5.185 billion yuan in Table 1.
 - **Supplementary Fig. S2d.** The default run writes the same 303 values to `Figure_data/Fig_S2d.csv` (one column per scenario) and `Data/S9_curves.csv` (one row per scenario and solar share). The latter corresponds to `Analysis/Data/S9_curves.csv` in the source data archive.
 
 ## Read the estimates
@@ -100,5 +82,5 @@ The file prefixes F1, F2 and F3 name data series. Use the mapping above for the 
 
 The pipeline checks grid convergence at 120, 240 and 480 steps per year. An independent simulation uses 400,000 travellers, seed 27042027, ten dates and four outcomes. The 40 comparisons are in QA/independent_samples.csv. Simulation error describes numerical agreement, not uncertainty about behaviour. The final check compares every cell in the 12 numerical tables and the one qualitative table with the submitted CSVs.
 
-The numerical and plotting workflow was tested with Python 3.12, NumPy 2.5.5, Matplotlib 3.11.2, Pillow 13.0.0 and fontTools 4.69.1. Different software or fonts may change image bytes. To identify the exact code used for a reproduction, record the Git commit together with the package versions.
+The numerical and plotting workflow was tested with Python 3.12, NumPy 2.3.5, Matplotlib 3.11.2, Pillow 13.0.0 and fontTools 4.69.1. Figs. 4 and S3 were last rendered with Python 3.11 and NumPy 2.4.6. Different software or fonts may change image bytes. To identify the exact code used for a reproduction, record the Git commit together with the package versions.
 

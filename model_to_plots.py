@@ -117,7 +117,7 @@ def panel_data():
     save('4c',costs)
     carbon={(r['plan'],int(r['life']),float(r['W'])):r for r in records('F3_carbon',benchmark='main44')}
     watts=sorted({w for _,_,w in carbon})
-    save('S3d',[[w]+[carbon[k,y,w]['required_displacement_pct']for k,y in PLANS]for w in watts])
+    save('S3a',[[w]+[carbon[k,y,w]['required_displacement_pct']for k,y in PLANS]for w in watts])
 
     save('S1ab',[fields(r,'year month passenger_m online_m')for r in records('F1_market','results')])
     save('S1c',[[r['reference'],r['base'].replace('May_June','May–June')]+[float(r['elasticity'])]+fields(r,'jul_m aug_m sep_m oct_m')
@@ -180,7 +180,7 @@ HEADERS = {'1a_checks': ['Checks start', 'Transition (months)', 'Early replaceme
         '10 existing, ≥95%',
         '20 existing, mean',
         '20 existing, ≥95%'],
- '4b': ['Time without needing a personal device (months)',
+ '4b': ['Delay (months)',
         '5 new ports (%)',
         '10 new ports (%)',
         '15 new ports (%)',
@@ -189,7 +189,7 @@ HEADERS = {'1a_checks': ['Checks start', 'Transition (months)', 'Early replaceme
         '22 new ports (%)',
         '24 new ports (%)'],
  '4c': ['Plan', 'Equipment and installation (%)', 'Operations (%)', 'Ports (%)', 'Combined (%)'],
- 'S3d': ['Standby power (W per cabinet)',
+ 'S3a': ['Standby power (W per cabinet)',
         'Fixed network, 3 years (%)',
         'Fixed network, 5 years (%)',
         'Smaller network, 3 years (%)'],
