@@ -1,8 +1,21 @@
 # Power bank rules and air travel in China
 
-Replication material for *Who should bear the costs of stricter power bank rules in China’s air travel?*
+Replication material for *Who should bear the costs of stricter power bank rules in Chinese aviation?*
 
-The analysis compares ten hypothetical dates for airport checks and estimates how each date affects replacement purchases, household spending, material demand and greenhouse gas emissions. It also compares the costs of installing free charging ports, operating a lending service and investing in rooftop solar. The evidence cut-off for this version is 19 December 2026. The scenarios do not establish a flight rule or estimate aviation accident risk.
+The analysis compares ten hypothetical dates for airport checks and estimates how each date affects replacement purchases, household spending, material demand and greenhouse gas emissions. It also compares the costs of installing free charging ports, operating a power bank sharing service and investing in rooftop solar. The evidence cut-off for this version is 19 December 2026. The scenarios do not establish a flight rule or estimate aviation accident risk.
+
+## Review the figures
+
+The links open the six English figures as vector PDFs. The model runs without reading these PDFs.
+
+| Figure | What to look for |
+| --- | --- |
+| [1](review/Figure_1.pdf) | Dates of sales and flight rules, a traveller’s purchases and the national model per 100 affected travellers |
+| [2](review/Figure_2.pdf) | Transition periods and mean device lifetimes |
+| [3](review/Figure_3.pdf) | Household spending, purchases and emissions across China |
+| [4](review/Figure_4.pdf) | Charging capacity, household savings and airport costs |
+| [S1](review/Figure_S1.pdf) | Online sales and power banks voluntarily surrendered at security |
+| [S2](review/Figure_S2.pdf) | On-site solar power and electricity sales |
 
 ## Reproduce the analysis
 
@@ -18,14 +31,24 @@ For the numerical analysis and tables alone, NumPy is sufficient.
 
 The scripts run offline after installation. They regenerate files in this checkout, including any previous outputs. Leave Python assertions enabled. The [reference tables](reference_tables/) are comparison targets. The model never reads them as input. Run `python verify.py` to repeat the checks after a full numerical run.
 
+The publication workflow runs [model_to_plots.py](model_to_plots.py) after the numerical checks. It writes 19 CSVs to `Figure_data` and the 13 tables with publication labels to `Publication_tables`. [render_figures.py](render_figures.py) uses these CSVs to draw the six English figures in `Figures`. The earlier drawing scripts remain available for historical comparisons. To redraw only Figure 4 after a numerical run, use the first command below. The second command optionally renders Chinese figures in `Figures/ZH` and needs a Simplified Chinese font.
+
+    python render_figures.py --fig 4
+    python render_figures.py --lang ZH
+
+## Verify Figure 4
+
+- **Panel a.** `Figure_data/Fig_4a.csv` reports 31 occupancy scenarios. For each of 5, 10 or 20 existing working ports per 100 seats, it gives two installation counts. Divide the peak shortfall by 0.90 and round up for the mean. For the reliability target, use the smallest number of independent ports with at least a 95% probability of closing the gap. With the first 15 of 30 users staying until boarding, peak demand is 29 working ports. The mean counts are 27, 22 and 10. The reliability counts are 30, 24 and 12.
+- **Panel b.** `Figure_data/Fig_4b.csv` reports 34 delays from 3 to 36 months. The plotted budgets add 5, 10, 15, 20 or 25 ports per 100 seats. The last two columns retain the 22- and 24-port benchmarks. Each percentage is the ten-year cost divided by the product of 97.24 million travellers and the corresponding saving per person, multiplied by 100. For a 12-month delay, the five thresholds are 1.14%, 2.27%, 3.41%, 4.54% and 5.68%. The benchmarks are 5.00% and 5.45%. These are conditional thresholds. The calculations do not establish that installing any given number of ports would cause that many travellers to defer buying.
+
 ## Find a result
 
 | Exhibit | How it is calculated | Generated data |
 | --- | --- | --- |
-| Fig. 1 | Timeline and purchase example in `figure_1.py`, simulated net purchases in `calculate.py` | Data/S_purchase_paths.csv and Data/Table1_fixed.csv |
+| Fig. 1 | Timeline and purchase example in `model_to_plots.py`, simulated net purchases in `calculate.py` | Data/S_purchase_paths.csv and Data/Table1_fixed.csv |
 | Fig. 2 and Table S2 | Individual replacement and cost paths at five mean lifetimes | Data/F1_national.csv |
 | Fig. 3 and Table 1 | National totals for ten dates | Data/Table1_fixed.csv |
-| Fig. 4 and Tables S5–S6 | Gate occupancy, service costs and emissions | Data/F3_ports.csv, F3_coverage.csv, F3_investment.csv, F3_carbon.csv and S_budget_cny.csv |
+| Fig. 4 and Tables S5–S6 | Gate occupancy, service costs and emissions | Figure_data/Fig_4a.csv, Figure_data/Fig_4b.csv, Data/F3_ports.csv, F3_coverage.csv, F3_investment.csv, F3_carbon.csv and S_budget_cny.csv |
 | Table 2 and Table S11 | New solar capacity, roof area and traffic-weighted allocation | Data/solar_capacity.csv and solar_by_traffic.csv |
 | Fig. S1 and Table S1 | Retail reconstruction, seasonal comparisons and airport counts | results/retail_rebuilt.csv, F1_market.csv, F1_comparators.csv and inputs/airports.csv |
 | Tables S3–S4 | Exposure and purchase decisions at the point of sale | Data/F2_scale.csv, F2_thresholds.csv and S_point_of_sale.csv |
@@ -50,3 +73,4 @@ The file prefixes F1, F2 and F3 name data series. Use the mapping above for the 
 The pipeline checks grid convergence at 120, 240 and 480 steps per year. An independent simulation uses 400,000 travellers, seed 27042027, ten dates and four outcomes. The 40 comparisons are in QA/independent_samples.csv. Simulation error describes numerical agreement, not uncertainty about behaviour. The final check compares every cell in the 12 numerical tables and the one qualitative table with the submitted CSVs.
 
 The numerical and plotting workflow was tested with Python 3.12, NumPy 2.3.5, Matplotlib 3.11.2, Pillow 13.0.0 and fontTools 4.69.1. Different software or fonts may change image bytes. To identify the exact code used for a reproduction, record the Git commit together with the package versions.
+

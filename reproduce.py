@@ -1,4 +1,4 @@
-"""Rebuild the v34 study in this checkout. No downloads or account required."""
+"""Rebuild the study and the publication figures in this checkout. No downloads or account required."""
 import argparse
 from pathlib import Path
 import subprocess
@@ -16,8 +16,9 @@ def main():
         raise SystemExit('Run without -O to enable the numerical checks.')
     stages = ['run', 'calculate', 'recent_buyers', 'marginal_savings_check',
               'check_paths', 'materials', 'power_check', 'solar', 'tables', 'verify']
+    stages += ['model_to_plots']
     if not args.no_figures:
-        stages += ['figure_1', 'figures', 'figure_s1']
+        stages += ['render_figures']
     for stage in stages:
         print(f'\nRunning {stage}.py', flush=True)
         subprocess.run([sys.executable, str(ROOT/(stage+'.py'))], cwd=ROOT, check=True)
