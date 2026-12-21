@@ -1,0 +1,20 @@
+# Outputs recreated by reproduce.py
+/Data/
+/results/
+/Figures/
+/QA/
+/Tables/
+/marginal_savings_by_lifetime.csv
+# Environments, local caches and working files
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.mplconfig/
+.DS_Store
+*.log
+*.docx
+*.pdf
+*.zip
+*.pem
