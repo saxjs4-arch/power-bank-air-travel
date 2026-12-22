@@ -1,6 +1,6 @@
 # Power bank rules and air travel in China
 
-Replication material for *Who should bear the costs of stricter power bank rules in Chinese aviation?*
+Replication material for *Who should bear the costs of tighter rules on power banks for air travel in China?*
 
 The analysis compares ten hypothetical dates for airport checks and estimates how each date affects replacement purchases, household spending, material demand and greenhouse gas emissions. It also compares the costs of installing free charging ports, operating a power bank sharing service and investing in rooftop solar. The evidence cut-off for this version is 19 December 2026. The scenarios do not establish a flight rule or estimate aviation accident risk.
 
